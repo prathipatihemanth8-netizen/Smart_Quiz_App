@@ -1,16 +1,64 @@
-# smart_quiz_app
+# Smart Quiz App 🎯
 
-A new Flutter project.
+A Flutter-based programming quiz application designed to help students improve their programming knowledge through interactive quizzes.
 
-## Getting Started
+## 🚀 Features
 
-This project is a starting point for a Flutter application.
+- User-friendly welcome screen
+- Multiple-choice questions
+- Programming-related questions
+- Different difficulty levels
+- Timer for answering questions
+- Score calculation
+- Quiz result screen
+- Local storage to save quiz progress or results
 
-A few resources to get you started if this is your first Flutter project:
+## 🛠️ Technologies Used
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Flutter
+- Dart
+- Visual Studio Code
+- Shared Preferences
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📱 Supported Platforms
+
+- Android
+- Web (Chrome)
+
+## 📂 Project Structure
+
+```text
+lib/
+ ├── main.dart
+ ├── models/
+ │    └── question.dart
+ ├── data/
+ │    └── quiz_question.dart
+ └── screens/
+      |    
+      └── quiz_screen.dart
+```
+
+## ▶️ How to Run
+
+1. Clone this repository.
+2. Open the project in VS Code.
+3. Run:
+
+```bash
+flutter pub get
+```
+
+4. Start the application:
+
+```bash
+flutter run
+```
+
+## 👨‍💻 Developer
+
+Prathipati Hemanth
+
+## 📌 Project
+
+Smart Quiz App – Flutter Application
