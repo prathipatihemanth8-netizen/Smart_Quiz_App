@@ -20,7 +20,6 @@ class SmartQuizApp extends StatelessWidget {
           title: 'Smart Quiz',
           themeMode: currentMode,
 
-          // LIGHT THEME
           theme: ThemeData(
             useMaterial3: true,
             brightness: Brightness.light,
@@ -28,10 +27,8 @@ class SmartQuizApp extends StatelessWidget {
               seedColor: const Color(0xFF8B5CF6),
               brightness: Brightness.light,
             ),
-            scaffoldBackgroundColor: const Color(0xFFF5F3FF),
           ),
 
-          // DARK THEME
           darkTheme: ThemeData(
             useMaterial3: true,
             brightness: Brightness.dark,
@@ -55,166 +52,241 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Center(
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 480),
-                    child: Column(
+      body: Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: isDark
+                ? [
+                    const Color(0xFF0B1020),
+                    const Color(0xFF211442),
+                    const Color(0xFF0B1020),
+                  ]
+                : [
+                    const Color(0xFFF5F0FF),
+                    const Color(0xFFE9DDFF),
+                    Colors.white,
+                  ],
+          ),
+        ),
+
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+
+            child: Column(
+              children: [
+                // Top bar
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'SMART QUIZ',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 2,
+                      ),
+                    ),
+
+                    IconButton(
+                      onPressed: () {
+                        ThemeController.toggleTheme();
+                      },
+                      icon: Icon(
+                        isDark
+                            ? Icons.light_mode_rounded
+                            : Icons.dark_mode_rounded,
+                      ),
+                      tooltip: 'Change theme',
+                    ),
+                  ],
+                ),
+
+                const Spacer(),
+
+                // Main icon
+                Container(
+                  height: 130,
+                  width: 130,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: colors.primary.withValues(alpha: 0.15),
+                    border: Border.all(
+                      color: colors.primary.withValues(alpha: 0.5),
+                      width: 2,
+                    ),
+                  ),
+                  child: Icon(
+                    Icons.psychology_alt_rounded,
+                    size: 75,
+                    color: colors.primary,
+                  ),
+                ),
+
+                const SizedBox(height: 35),
+
+                // Heading
+                Text(
+                  'Challenge Your Mind',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.bold,
+                    color: colors.onSurface,
+                  ),
+                ),
+
+                const SizedBox(height: 12),
+
+                Text(
+                  'Test your knowledge. Improve your skills.\nBecome better with every question.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 15,
+                    height: 1.6,
+                    color: colors.onSurface.withValues(alpha: 0.7),
+                  ),
+                ),
+
+                const SizedBox(height: 35),
+
+                // Quiz category card
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: colors.surface.withValues(alpha: 0.8),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: colors.primary.withValues(alpha: 0.3),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.computer_rounded,
+                            color: colors.primary,
+                            size: 28,
+                          ),
+                          const SizedBox(width: 12),
+                          Text(
+                            'Programming & CS',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: colors.onSurface,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _infoItem(
+                            Icons.quiz_rounded,
+                            '12 Questions',
+                            colors,
+                          ),
+                          _infoItem(
+                            Icons.timer_rounded,
+                            '20 Seconds',
+                            colors,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 30),
+
+                // Start button
+                SizedBox(
+                  width: double.infinity,
+                  height: 58,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const QuizScreen(),
+                        ),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: colors.primary,
+                      foregroundColor: colors.onPrimary,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      elevation: 5,
+                    ),
+                    child: const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(
-                          Icons.psychology_alt_rounded,
-                          size: 90,
-                          color: Color(0xFF9B7BFF),
-                        ),
-
-                        const SizedBox(height: 24),
-
-                        const Text(
-                          'SMART QUIZ',
+                        Text(
+                          'Start Quiz',
                           style: TextStyle(
-                            fontSize: 32,
+                            fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            letterSpacing: 2,
                           ),
                         ),
-
-                        const SizedBox(height: 12),
-
-                        Text(
-                          'Challenge your knowledge.\nImprove your programming skills.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Theme.of(context)
-                                .colorScheme
-                                .onSurface
-                                .withValues(alpha: 0.7),
-                            height: 1.6,
-                          ),
-                        ),
-
-                        const SizedBox(height: 36),
-
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(22),
-                          decoration: BoxDecoration(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .surfaceContainer,
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(
-                              color: Theme.of(context).dividerColor,
-                            ),
-                          ),
-                          child: Column(
-                            children: [
-                              const Icon(
-                                Icons.code_rounded,
-                                size: 40,
-                                color: Color(0xFF9B7BFF),
-                              ),
-                              const SizedBox(height: 12),
-                              const Text(
-                                'Programming & Computer Science',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                'Test your knowledge with interactive MCQ questions.',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSurface
-                                      .withValues(alpha: 0.65),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        const SizedBox(height: 32),
-
-                        SizedBox(
-                          width: double.infinity,
-                          height: 56,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
-                                      const QuizScreen(),
-                                ),
-                              );
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor:
-                                  const Color(0xFF8B5CF6),
-                              foregroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                            ),
-                            child: const Text(
-                              'Start Quiz',
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 20),
-
-                        Text(
-                          'Learn • Practice • Improve',
-                          style: TextStyle(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .onSurface
-                                .withValues(alpha: 0.4),
-                            fontSize: 13,
-                          ),
-                        ),
+                        SizedBox(width: 12),
+                        Icon(Icons.arrow_forward_rounded),
                       ],
                     ),
                   ),
                 ),
-              ),
-            ),
 
-            // THEME SWITCH BUTTON
-            Positioned(
-              top: 8,
-              right: 8,
-              child: IconButton(
-                tooltip: isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode',
-                onPressed: ThemeController.toggleTheme,
-                icon: Icon(
-                  isDark ? Icons.light_mode : Icons.dark_mode,
-                  color: const Color(0xFF9B7BFF),
-                  size: 28,
+                const Spacer(),
+
+                Text(
+                  'LEARN  •  PRACTICE  •  IMPROVE',
+                  style: TextStyle(
+                    fontSize: 12,
+                    letterSpacing: 2,
+                    fontWeight: FontWeight.w600,
+                    color: colors.onSurface.withValues(alpha: 0.6),
+                  ),
                 ),
-              ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
+    );
+  }
+
+  Widget _infoItem(
+    IconData icon,
+    String text,
+    ColorScheme colors,
+  ) {
+    return Row(
+      children: [
+        Icon(icon, color: colors.primary, size: 20),
+        const SizedBox(width: 7),
+        Text(
+          text,
+          style: TextStyle(
+            fontSize: 13,
+            color: colors.onSurface,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
     );
   }
 }
