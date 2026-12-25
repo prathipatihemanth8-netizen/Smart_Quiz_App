@@ -1,0 +1,2 @@
+# Exclude generated Android build reports from language statistics
+android/build/reports/** linguist-generated=true
